@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block tit %}
+Catagory - Details
+{% endblock %}
+{% block content %}
+<h1>Catagory Details</h1>
+<h2>ID: {{ catagory.id }}</h2>
+<h2>Name: {{ catagory.name }}</h2>
+<h2>Trainees</h2>
+<ul>
+	{% for trainee in catagory.trainees.all %}
+		<li><a href="{% url 'showtrainee' trainee.id %}">{{ trainee.title }}</a></li>
+	{% empty %}
+		<li>No trainees in this catagory yet.</li>
+	{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,43 @@
+{%load static%}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            {%block tit%}
+            Parent_page
+            {%endblock%}
+        </title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="shell header-inner">
+                <a class="brand" href="{% url 'traineelist' %}">
+                    <img src="{% static 'img/images.png' %}" alt="Library">
+                    <span>Library Desk</span>
+                </a>
+                <nav class="main-nav" aria-label="Main navigation">
+                    <a href="{% url 'traineelist' %}">Trainees</a>
+                    <a href="{% url 'catagorylist' %}">Catagories</a>
+                    <a class="nav-action" href="{% url 'traineeadd' %}">New Trainee</a>
+                </nav>
+            </div>
+        </header>
+        <main class="shell page-content">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}
+                <h1>Library Desk</h1>
+            {% endblock %}
+        </main>
+        <footer class="site-footer">
+            <div class="shell">Library Desk <span>Manage trainees and catagories</span></div>
+        </footer>
+        {% block js %}{% endblock %}
+    </body>
+</html>

@@ -1,0 +1,48 @@
+{%extends 'base.html'%}
+{%block tit%}
+Trainee - list
+{%endblock%}
+{%block content%}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">People directory</p>
+        <h1>Trainees</h1>
+        <p class="subtitle">Keep track of every trainee and their catagory.</p>
+    </div>
+    <a class="button" href="{% url 'traineeadd' %}">+ Add trainee</a>
+</div>
+<div class="table-wrap">
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Publisher</th>
+        <th>Author</th>
+        <th>Catagory</th>
+        <th>Publisher Date</th>
+        <th>Action</th>
+
+    </tr>
+    {%for trainee in trainees%}
+    <tr>
+        <td>{{trainee.id}}</td>
+        <td>{{trainee.title}}</td>
+        <td>{{trainee.publisher}}</td>
+        <td>{{trainee.author}}</td>
+        <td>{{trainee.catagory.name}}</td>
+        <td>{{trainee.publish_date}}</td>
+        <td>
+            <a class="table-link" href="{%url 'showtrainee' trainee.id%}">Details</a>
+            <a class="table-link" href="{%url 'traineeupdate' trainee.id%}">Update</a>
+            <a class="table-link danger-link" href="{%url 'traineedelete' trainee.id%}">Delete</a>
+        </td>
+    </tr>
+    {%endfor%}
+    
+{% if not trainees %}
+    <tr><td colspan="7"><div class="empty-state"><strong>No trainees yet</strong><span>Add your first trainee to get started.</span></div></td></tr>
+{% endif %}
+</table>
+</div>
+{%endblock%}
+

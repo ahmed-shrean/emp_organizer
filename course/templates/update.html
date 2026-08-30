@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block tit %}Catagory - Update{% endblock %}
+{% block content %}
+<h1>Update Catagory</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.name.label_tag }} {{ form.name }} {{ form.name.errors }}
+    <button type="submit">Save Changes</button>
+</form>
+{% endblock %}

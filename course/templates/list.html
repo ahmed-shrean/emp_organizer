@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block tit %}
+Catagory - list
+{% endblock %}
+{% block content %}
+<div class="page-heading">
+	<div>
+		<p class="eyebrow">Library organisation</p>
+		<h1>Catagories</h1>
+		<p class="subtitle">Group trainees into clear, useful catagories.</p>
+	</div>
+	<a class="button" href="{% url 'catagoryadd' %}">+ Add catagory</a>
+</div>
+<p><a href="{% url 'catagoryadd' %}">Add New Catagory</a></p>
+<div class="table-wrap">
+<table>
+	<tr>
+		<th>ID</th>
+		<th>Name</th>
+		<th>Action</th>
+	</tr>
+	{% for catagory in catagories %}
+	<tr>
+		<td>{{ catagory.id }}</td>
+		<td><strong>{{ catagory.name }}</strong></td>
+		<td>
+			<a class="table-link" href="{% url 'showcatagory' catagory.id %}">Details</a>
+			<a class="table-link" href="{% url 'catagoryupdate' catagory.id %}">Update</a>
+			<a class="table-link danger-link" href="{% url 'catagorydelete' catagory.id %}">Delete</a>
+		</td>
+	</tr>
+	{% endfor %}
+{% if not catagories %}
+	<tr><td colspan="3"><div class="empty-state"><strong>No catagories yet</strong><span>Create a catagory before adding trainees.</span></div></td></tr>
+{% endif %}
+</table>
+</div>
+{% endblock %}

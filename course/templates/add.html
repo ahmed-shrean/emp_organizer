@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block tit %}
+Catagory - Add
+{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading">
+    <div>
+        <p class="eyebrow">Library organisation</p>
+        <h1>Add catagory</h1>
+        <p class="subtitle">Give this group a clear name.</p>
+    </div>
+</div>
+<form method="post">
+    {%csrf_token%}
+    <input type="text" name="catname">
+    <input type="submit" value="Add Catagory"/>
+</form>
+{% endblock %}

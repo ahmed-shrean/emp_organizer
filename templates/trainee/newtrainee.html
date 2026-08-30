@@ -1,0 +1,35 @@
+{%extends 'base.html'%}
+{%block tit%}
+Trainee - New
+{%endblock%}
+{%block content%}
+<div class="page-heading compact-heading">
+    <div>
+        <p class="eyebrow">Trainee directory</p>
+        <h1>Add trainee</h1>
+        <p class="subtitle">Create a profile and place it in a catagory.</p>
+    </div>
+</div>
+<form method="post">
+    {%csrf_token%}
+    <label>Title</label>
+    <input type="text" name="btitle" required></br>
+    <label>Publish Date</label>
+    <input type="date" name="bpdate" required></br>
+    <label>Publisher</label>
+    <input type="text" name="bpublisher" required></br>
+    <label>Author</label>
+    <input type="text" name="bauthor" required></br>
+    <label>Catagory</label>
+    <select name="catagory" required>
+        <option value="">Choose a catagory</option>
+        {% for catagory in catagories %}
+            <option value="{{catagory.id}}">{{catagory.name}}</option>
+        {% endfor %}
+    </select></br>
+    <input type="submit" value="Add">
+    
+</form>
+
+{%endblock%}
+

@@ -1,0 +1,18 @@
+{%extends 'base.html'%}
+{%block tit%}
+Trainee - Details
+{%endblock%}
+{%block content%}
+<div class="detail-card">
+        <p class="eyebrow">Trainee details</p>
+        <h1>{{trainee.title}}</h1>
+        <p class="muted">{{trainee.catagory.name}}</p>
+</div>
+
+<dl class="detail-list">
+        <dt>Publisher</dt><dd>{{trainee.publisher}}</dd>
+        <dt>Author</dt><dd>{{trainee.author}}</dd>
+        <dt>Publish date</dt><dd>{{trainee.publish_date}}</dd>
+</dl>
+{%endblock%}
+
